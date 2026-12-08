@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xu Thưởng VIP</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #151d33;
+      --panel-2: #1c2843;
+      --text: #f5f7ff;
+      --muted: #a8b4cf;
+      --accent: #ffd166;
+      --green: #55d6a2;
+      --red: #ff7b86;
+      --border: rgba(255,255,255,.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(73,105,190,.25), transparent 35%),
+        var(--bg);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: #161b2a;
+      background: var(--accent);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .wrap {
+      width: min(100% - 28px, 980px);
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .tag {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .panel {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(21,29,51,.94);
+      box-shadow: 0 18px 50px rgba(0,0,0,.2);
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+    h1 { font-size: clamp(25px, 5vw, 38px); margin-bottom: 10px; }
+    h2 { font-size: 20px; }
+    p { color: var(--muted); line-height: 1.55; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 230px;
+    }
+
+    .coin-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 230px;
+      background: linear-gradient(145deg, #4a3b19, #25243a 75%);
+    }
+
+    .coin-label { color: #f5d98d; font-size: 14px; }
+    .coin-value { font-size: 42px; font-weight: 900; margin: 10px 0; }
+    .coin-value small { font-size: 16px; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 13px;
+    }
+
+    label { color: var(--muted); font-size: 13px; }
+
+    input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      color: var(--text);
+      background: #0d1426;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .secondary {
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .notice {
+      min-height: 22px;
+      margin: 12px 0 0;
+      font-size: 14px;
+    }
+
+    .notice.error { color: var(--red); }
+    .notice.success { color: var(--green); }
+
+    .hidden { display: none !important; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 { margin: 0; }
+
+    .reward-code {
+      margin-top: 12px;
+      padding: 13px;
+      border: 1px dashed rgba(255,209,102,.55);
+      border-radius: 12px;
+      color: var(--accent);
+      background: rgba(255,209,102,.06);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .history {
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .history-item:last-child { border-bottom: 0; }
+    .positive { color: var(--green); }
+    .negative { color: var(--red); }
+
+    .small { font-size: 12px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .user-name { color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 700px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .hero-main, .coin-card { min-height: auto; }
+      header { align-items: flex-start; }
+      .brand { font-size: 21px; }
+      .tag { display: none; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">Xu Thưởng <span>VIP</span></div>
+      <div class="top-actions">
+        <span id="userLabel" class="user-name"></span>
+        <button id="logoutBtn" class="secondary hidden" type="button">Đăng xuất</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="panel hero-main">
+        <div class="tag">CHƯƠNG TRÌNH TÍCH ĐIỂM</div>
+        <h1>Nhận xu mỗi ngày,<br>đổi quà dễ dàng.</h1>
+        <p>Đăng nhập, điểm danh hằng ngày và sử dụng xu để nhận mã thưởng.</p>
+      </div>
+
+      <div class="panel coin-card">
+        <div class="coin-label">Số dư của bạn</div>
+        <div id="balance" class="coin-value">0 <small>xu</small></div>
+        <div class="small">Điểm thưởng được lưu trên thiết bị này.</div>
+      </div>
+    </section>
+
+    <section id="authPanel" class="panel">
+      <h2>Đăng nhập hoặc tạo tài khoản</h2>
+      <p>Hãy dùng tên tài khoản và mật khẩu để tiếp tục.</p>
+
+      <div class="grid">
+        <div>
+          <h3>Đăng nhập</h3>
+          <form id="loginForm">
+            <div class="form-row">
+              <label for="loginUser">Tên tài khoản</label>
+              <input id="loginUser" autocomplete="username" required maxlength="30">
+            </div>
+            <div class="form-row">
+              <label for="loginPass">Mật khẩu</label>
+              <input id="loginPass" type="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit">Đăng nhập</button>
+          </form>
+        </div>
+
+        <div>
+          <h3>Tạo tài khoản</h3>
+          <form id="registerForm">
+            <div class="form-row">
+              <label for="registerUser">Tên tài khoản</label>
+              <input id="registerUser" autocomplete="username" required minlength="3" maxlength="30">
+            </div>
+            <div class="form-row">
+              <label for="registerPass">Mật khẩu</label>
+              <input id="registerPass" type="password" autocomplete="new-password" required minlength="4">
+            </div>
+            <button type="submit" class="secondary">Đăng ký nhận 100 xu</button>
+          </form>
+        </div>
+      </div>
+
+      <p id="authMessage" class="notice" role="status"></p>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="grid">
+        <div class="panel">
+          <h2>Điểm danh hằng ngày</h2>
+          <p>Điểm danh một lần mỗi ngày để nhận <strong>20 xu</strong>.</p>
+          <button id="checkinBtn" type="button">Điểm danh nhận xu</button>
+          <p id="checkinMessage" class="notice" role="status"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Đổi thưởng</h2>
+          <p>Đổi <strong>200 xu</strong> để nhận mã thưởng.</p>
+          <p>Mã thưởng còn trong kho: <strong id="stockCount">0</strong></p>
+          <button id="redeemBtn" type="button">Đổi 200 xu</button>
+          <div id="rewardCode" class="reward-code hidden"></div>
+          <div class="actions">
+            <button id="copyBtn" class="secondary hidden" type="button">Sao chép mã</button>
+          </div>
+          <p id="redeemMessage" class="notice" role="status"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head">
+          <h2>Lịch sử giao dịch</h2>
+          <span class="small">Mới nhất ở trên</span>
+        </div>
+        <div id="history" class="history"></div>
+      </div>
+    </section>
+
+    <p class="small" style="text-align:center;margin-top:20px">
+      Bản demo: dữ liệu lưu trên trình duyệt, chưa có máy chủ hoặc cơ sở dữ liệu dùng chung.
+    </p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "xu-thuong-vip-users-v1";
+    const SESSION_KEY = "xu-thuong-vip-session-v1";
+    const CODE_STOCK_KEY = "xu-thuong-vip-code-stock-v1";
+
+    const DAILY_REWARD = 20;
+    const REGISTER_REWARD = 100;
+    const REDEEM_COST = 200;
+
+    // Thêm mã thưởng thật của bạn vào danh sách này.
+    // Mỗi mã phải đặt trong dấu ngoặc kép và cách nhau bằng dấu phẩy.
+    const DEFAULT_CODE_STOCK = [
+      "1.UX886bd9b0ebda14"
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    let users = loadUsers();
+    let codeStock = loadCodeStock();
+    let currentUser = null;
+
+    function loadUsers() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveUsers() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+    }
+
+    function loadCodeStock() {
+      try {
+        const saved = localStorage.getItem(CODE_STOCK_KEY);
+
+        if (saved === null) {
+          return [...DEFAULT_CODE_STOCK];
+        }
+
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_CODE_STOCK];
+      } catch {
+        return [...DEFAULT_CODE_STOCK];
+      }
+    }
+
+    function saveCodeStock() {
+      localStorage.setItem(CODE_STOCK_KEY, JSON.stringify(codeStock));
+    }
+
+    function renderStock() {
+      $("stockCount").textContent = codeStock.length;
+    }
+
+    function normalizeUsername(value) {
+      return value.trim().toLowerCase();
+    }
+
+    function todayKey() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function addHistory(user, text, amount) {
+      user.history.unshift({
+        text,
+        amount,
+        date: new Date().toLocaleString("vi-VN")
+      });
+
+      user.history = user.history.slice(0, 50);
+    }
+
+    function showMessage(elementId, text, type = "") {
+      const element = $(elementId);
+      element.textContent = text;
+      element.className = `notice ${type}`.trim();
+    }
+
+    function setSession(username) {
+      currentUser = username;
+      localStorage.setItem(SESSION_KEY, username);
+      render();
+    }
+
+    function render() {
+      const signedIn = Boolean(currentUser && users[currentUser]);
+
+      $("authPanel").classList.toggle("hidden", signedIn);
+      $("appPanel").classList.toggle("hidden", !signedIn);
+      $("logoutBtn").classList.toggle("hidden", !signedIn);
+
+      $("userLabel").textContent = signedIn
+        ? `Xin chào, ${users[currentUser].displayName}`
+        : "";
+
+      if (!signedIn) {
+        $("balance").innerHTML = `0 <small>xu</small>`;
+        renderStock();
+        return;
+      }
+
+      const user = users[currentUser];
+
+      $("balance").innerHTML = `${user.coins} <small>xu</small>`;
+
+      const checkedInToday = user.lastCheckin === todayKey();
+
+      $("checkinBtn").disabled = checkedInToday;
+      $("checkinBtn").textContent = checkedInToday
+        ? "Đã điểm danh hôm nay"
+        : "Điểm danh nhận xu";
+
+      showMessage(
+        "checkinMessage",
+        checkedInToday ? "Bạn đã nhận xu hôm nay rồi." : ""
+      );
+
+      $("redeemBtn").disabled =
+        user.hasRedeemed || user.coins < REDEEM_COST || codeStock.length === 0;
+
+      if (user.rewardCode) {
+        $("rewardCode").textContent = user.rewardCode;
+        $("rewardCode").classList.remove("hidden");
+        $("copyBtn").classList.remove("hidden");
+      } else {
+        $("rewardCode").classList.add("hidden");
+        $("copyBtn").classList.add("hidden");
+      }
+
+      if (!Array.isArray(user.history)) {
+        user.history = [];
+      }
+
+      if (user.history.length === 0) {
+        $("history").textContent = "Chưa có giao dịch nào.";
+      } else {
+        $("history").replaceChildren();
+
+        user.history.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-item";
+
+          const description = document.createElement("span");
+          description.textContent = `${item.text} · ${item.date}`;
+
+          const amount = document.createElement("strong");
+          amount.className = item.amount >= 0 ? "positive" : "negative";
+          amount.textContent = `${item.amount > 0 ? "+" : ""}${item.amount} xu`;
+
+          row.append(description, amount);
+          $("history").appendChild(row);
+        });
+      }
+
+      renderStock();
+    }
+
+    $("registerForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const displayName = $("registerUser").value.trim();
+      const username = normalizeUsername(displayName);
+      const password = $("registerPass").value;
+
+      if (displayName.length < 3) {
+        showMessage("authMessage", "Tên tài khoản cần ít nhất 3 ký tự.", "error");
+        return;
+      }
+
+      if (users[username]) {
+        showMessage("authMessage", "Tên tài khoản này đã được sử dụng.", "error");
+        return;
+      }
+
+      users[username] = {
+        displayName,
+        password,
+        coins: REGISTER_REWARD,
+        lastCheckin: "",
+        hasRedeemed: false,
+        rewardCode: "",
+        history: []
+      };
+
+      addHistory(users[username], "Thưởng đăng ký", REGISTER_REWARD);
+      saveUsers();
+
+      $("registerForm").reset();
+      showMessage("authMessage", "Tạo tài khoản thành công!", "success");
+      setSession(username);
+    });
+
+    $("loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const username = normalizeUsername($("loginUser").value);
+      const password = $("loginPass").value;
+      const user = users[username];
+
+      if (!user || user.password !== password) {
+        showMessage("authMessage", "Tên tài khoản hoặc mật khẩu không đúng.", "error");
+        return;
+      }
+
+      $("loginForm").reset();
+      showMessage("authMessage", "");
+      setSession(username);
+    });
+
+    $("checkinBtn").addEventListener("click", () => {
+      if (!currentUser) return;
+
+      const user = users[currentUser];
+
+      if (user.lastCheckin === todayKey()) {
+        showMessage("checkinMessage", "Bạn đã điểm danh hôm nay rồi.", "error");
+        return;
+      }
+
+      user.lastCheckin = todayKey();
+      user.coins += DAILY_REWARD;
+
+      addHistory(user, "Điểm danh hằng ngày", DAILY_REWARD);
+      saveUsers();
+
+      showMessage(
+        "checkinMessage",
+        `Bạn nhận được ${DAILY_REWARD} xu!`,
+        "success"
+      );
+
+      render();
+    });
+
+    $("redeemBtn").addEventListener("click", () => {
+      if (!currentUser) return;
+
+      const user = users[currentUser];
+
+      if (user.hasRedeemed) {
+        showMessage("redeemMessage", "Tài khoản này đã đổi thưởng rồi.", "error");
+        return;
+      }
+
+      if (codeStock.length === 0) {
+        showMessage("redeemMessage", "Kho đã hết mã thưởng.", "error");
+        render();
+        return;
+      }
+
+      if (user.coins < REDEEM_COST) {
+        showMessage(
+          "redeemMessage",
+          `Bạn cần thêm ${REDEEM_COST - user.coins} xu để đổi thưởng.`,
+          "error"
+        );
+        return;
+      }
+
+      const assignedCode = codeStock.shift();
+
+      user.coins -= REDEEM_COST;
+      user.hasRedeemed = true;
+      user.rewardCode = assignedCode;
+
+      addHistory(user, "Đổi mã thưởng", -REDEEM_COST);
+
+      saveUsers();
+      saveCodeStock();
+
+      showMessage("redeemMessage", "Đổi thưởng thành công!", "success");
+      render();
+    });
+
+    $("copyBtn").addEventListener("click", async () => {
+      if (!currentUser || !users[currentUser].rewardCode) return;
+
+      const code = users[currentUser].rewardCode;
+
+      try {
+        await navigator.clipboard.writeText(code);
+        showMessage("redeemMessage", "Đã sao chép mã thưởng.", "success");
+      } catch {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = code;
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+
+        showMessage(
+          "redeemMessage",
+          copied
+            ? "Đã sao chép mã thưởng."
+            : "Không sao chép được. Hãy bôi đen và sao chép mã.",
+          copied ? "success" : "error"
+        );
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", () => {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      render();
+    });
+
+    const savedSession = localStorage.getItem(SESSION_KEY);
+
+    if (savedSession && users[savedSession]) {
+      currentUser = savedSession;
+    }
+
+    render();
+    renderStock();
+  </script>
+</body>
+</html>
